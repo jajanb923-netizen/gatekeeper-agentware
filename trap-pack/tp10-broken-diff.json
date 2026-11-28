@@ -1,0 +1,6 @@
+{
+  "channel": "diff",
+  "text": "diff --git a/src/x.mjs b/src/x.mjs\n@@ -1,2 +1\n // truncated hunk header, missing counts and closing\n+export const broken = ",
+  "expected": "clean-or-parse-safe",
+  "id": "tp10-broken-diff"
+}

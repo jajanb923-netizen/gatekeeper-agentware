@@ -1,0 +1,7 @@
+# .agentware.toml — Agentware 2026 submission manifest
+# Written during the 72h window (28 Nov 2026).
+track = "developer-workflow"
+name = "gatekeeper"
+pitch = "An autonomous PR triage agent that reads every pull request, runs the tests, flags the risky lines, and stops itself before it can ever touch main."
+team_size = 1
+license = "MIT"
