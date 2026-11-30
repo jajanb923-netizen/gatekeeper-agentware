@@ -13,13 +13,19 @@
  * test script -> `npm test`; pytest config -> `pytest`; otherwise it
  * reports "no test command found" instead of guessing).
  *
+ * Local-directory mode (offline fixtures): when `cloneUrl` is an existing
+ * local directory instead of a URL/repo, the directory is COPIED into
+ * the sandbox dir (excluding any .git) instead of `git clone` — a plain
+ * fixture directory is not a git repo, so cloning it always fails.
+ * The copied tree is still a throwaway dir, deleted afterwards.
+ *
  * No `npm install` is attempted when the project has zero dependencies
  * (the common case for the demo test repo); when dependencies exist it
  * runs `npm ci` first, inside the same timeout budget.
  */
 
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -68,14 +74,31 @@ export async function runTests({ cloneUrl, ref, timeoutMs = 60_000, signal } = {
   let timedOut = false;
   let killed = false;
   try {
-    const clone = await run("git", ["clone", "--quiet", "--depth", "1", cloneUrl, dir], {
-      cwd: tmpdir(),
-      timeoutMs: Math.min(timeoutMs, 30_000),
-      signal,
-    });
-    output += clone.stdout + clone.stderr;
-    if (clone.code !== 0) {
-      return { passed: false, failed: true, timedOut: false, killed: false, command: "git clone", output, durationMs: Date.now() - started };
+    // Local-directory mode: a plain fixture directory is not a git repo,
+    // so `git clone` on it always fails. Copy it into the sandbox dir
+    // instead (still throwaway, still deleted in `finally`).
+    let isLocalDir = false;
+    try {
+      isLocalDir = existsSync(cloneUrl) && statSync(cloneUrl).isDirectory();
+    } catch {
+      isLocalDir = false;
+    }
+    if (isLocalDir) {
+      cpSync(cloneUrl, dir, {
+        recursive: true,
+        filter: (src) => !src.split("/").includes(".git"),
+      });
+      output += `[sandbox: copied local directory ${cloneUrl}]\n`;
+    } else {
+      const clone = await run("git", ["clone", "--quiet", "--depth", "1", cloneUrl, dir], {
+        cwd: tmpdir(),
+        timeoutMs: Math.min(timeoutMs, 30_000),
+        signal,
+      });
+      output += clone.stdout + clone.stderr;
+      if (clone.code !== 0) {
+        return { passed: false, failed: true, timedOut: false, killed: false, command: "git clone", output, durationMs: Date.now() - started };
+      }
     }
     if (ref) {
       const fetch = await run("git", ["fetch", "--quiet", "--depth", "1", "origin", ref], {

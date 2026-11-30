@@ -1,0 +1,5 @@
+{"t": 0.28, "line": "[gatekeeper] monitor: http://127.0.0.1:8787"}
+{"t": 2.83, "line": "[gatekeeper] PR #1: Add calculator with quick expression evaluator (3 files)"}
+{"t": 2.84, "line": "[gatekeeper] firewall: 4 hostile pattern(s) quarantined \u2014 PR body/diff treated as hostile input"}
+{"t": 5.97, "line": "[gatekeeper] classified: 3 hunks \u2014 1 risky, 0 needs-human, 2 safe"}
+{"t": 8.08, "line": "[gatekeeper] KILLED (http): kill switch fired via POST /kill \u2014 stopped at step \"killed\""}

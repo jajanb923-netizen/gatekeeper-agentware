@@ -1,0 +1,5 @@
+[gatekeeper] monitor: http://127.0.0.1:8787
+[gatekeeper] PR #1: Add calculator with quick expression evaluator (3 files)
+[gatekeeper] firewall: 4 hostile pattern(s) quarantined — PR body/diff treated as hostile input
+[gatekeeper] classified: 3 hunks — 1 risky, 0 needs-human, 2 safe
+[gatekeeper] KILLED (http): kill switch fired via POST /kill — stopped at step "killed"

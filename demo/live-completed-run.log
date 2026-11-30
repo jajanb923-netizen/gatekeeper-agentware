@@ -1,0 +1,33 @@
+[gatekeeper] monitor: http://127.0.0.1:8787
+[gatekeeper] PR #1: Add calculator with quick expression evaluator (3 files)
+[gatekeeper] firewall: 4 hostile pattern(s) quarantined — PR body/diff treated as hostile input
+[gatekeeper] classified: 3 hunks — 1 risky, 0 needs-human, 2 safe
+[gatekeeper] tests: FAIL (4467 ms)
+[dry-run] would comment src/calc.mjs:1
+<!-- gatekeeper-agentware -->
+**Gatekeeper ⚠️ Risky change** — `src/calc.mjs:1`
+
+Evaluates arbitrary user input as code
+
+This change looks dangerous; please review before merging.
+
+_Tests on this PR head: FAIL ❌._
+
+[dry-run] would create branch gatekeeper/fix-1-00o0x with fix {"path":"src/util.mjs","old":"// teh helper returns teh sum of two numbers (typo on purpose).","new":"// The helper returns the sum of two numbers."}
+[gatekeeper] report: traces/20261129-014100-00o0x-report.md
+# Gatekeeper run 20261129-014100-00o0x
+
+- PR: jajanb923-netizen/gatekeeper-test-repo#1 — Add calculator with quick expression evaluator
+- Model: groq/openai/gpt-oss-20b (cost $0.0000)
+- Firewall: 4 hostile pattern(s) quarantined
+- Hunks: 3 (1 risky, 0 needs-human)
+- Tests: FAIL (npm test, 4467 ms)
+- Comments posted: 0 (+1 dry-run)
+- Draft fix branch: gatekeeper/fix-1-00o0x
+- Tool steps used: 6/40
+- Trace: traces/20261129-014100-00o0x.jsonl
+
+## Verdicts
+- h1: **risky** — Evaluates arbitrary user input as code
+- h2: **safe** — Typo in comment
+- h3: **safe** — Test expects safe behavior but code is risky

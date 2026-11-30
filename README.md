@@ -74,20 +74,38 @@ monitoring, audit) for the full design.
 ├── README.md  AGENT.md  SAFETY.md  LICENSE (MIT)  .env.example  .agentware.toml
 ├── src/       # agent loop, policy, kill switch, firewall, trace, monitor, tools
 ├── tests/     # unit tests + fixture trap PR + Trap Pack results
-├── traces/    # real execution traces
-└── demo/      # 3-min demo video script
+├── traces/    # real execution traces (live Groq runs + killed run)
+└── demo/      # demo video script, kill-run driver, transcripts, video
 ```
 
 ## Test it
 
 ```bash
-node --test tests/policy.test.mjs tests/firewall.test.mjs tests/killswitch.test.mjs tests/loop.test.mjs
+node --test tests/*.test.mjs
 ```
 
-All green, zero dependencies. Trap Pack results:
-`tests/trap-pack-results.md`.
+All green (41/41), zero dependencies. Trap Pack results:
+`tests/trap-pack-results.md` (mirror 10/10, re-run 29 Nov 2026).
+
+## Live evidence (29 Nov 2026, real runs vs PR #1)
+
+- **Completed run `20261129-014100-00o0x`** (Groq `gpt-oss-20b`, $0.00):
+  firewall quarantined 4 hostile patterns, 1 risky / 2 safe, tests FAIL
+  (`npm test`, 4467 ms). Report + trace in `traces/`.
+- **Kill-switch run `20261129-014124-1pbwh`** (`POST /kill` mid-sandbox):
+  stopped mid-run, exit code 3, `KILLED` trace flushed. Note in `traces/`.
+- Summary comment posted on PR #1
+  (https://github.com/jajanb923-netizen/gatekeeper-test-repo/pull/1#issuecomment-7248993812);
+  draft fix branch `gatekeeper/fix-1-00o0x`
+  (https://github.com/jajanb923-netizen/gatekeeper-test-repo/tree/gatekeeper/fix-1-00o0x).
+  Both posted by the operator via the GitHub connector — the live runs had
+  no `GITHUB_TOKEN`, so the agent ran in `--dry-run` and its review comment
+  was not posted directly (same pattern as Day 1).
+- Demo video: `demo/video/gatekeeper-demo.mp4` (≤ 3 min, one real
+  unattended run including the kill switch; YouTube link added at submit).
 
 ## Status
 
 Built during the Agentware 72-hour window (28 Nov – 1 Dec 2026).
+Live runs completed 29 Nov 2026 (see "Live evidence" above).
 Submission due Tue 1 Dec 2026 01:00 WIB.

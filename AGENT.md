@@ -20,8 +20,10 @@ as a draft branch — with no human in the loop and no path to `main`.
 - **LLM:** Groq free tier (`openai/gpt-oss-20b`) via `GROQ_API_KEY`;
   OpenRouter free tier (`openai/gpt-oss-20b:free`) as fallback;
   `--mock` replaces the LLM with a deterministic heuristic reviewer.
-- **Tools:** GitHub REST (`fetch`), throwaway `git clone` sandbox,
-  test runner with timeout guard, JSONL trace writer, SSE monitor server.
+- **Tools:** GitHub REST (`fetch`), throwaway `git clone` sandbox
+  (a local fixture directory is copied instead of cloned — a plain
+  directory is not a git repo), test runner with timeout guard, JSONL
+  trace writer, SSE monitor server.
 - **State:** per-run JSONL trace; idempotent — re-running a PR does not
   duplicate comments (existing review comments are checked first, and a
   `<!-- gatekeeper-agentware -->` marker identifies our own).
@@ -67,6 +69,18 @@ as a draft branch — with no human in the loop and no path to `main`.
 - Default: Groq free tier, `openai/gpt-oss-20b` — $0.00 per run.
 - Fallback: OpenRouter free tier, `openai/gpt-oss-20b:free` — $0.00.
 - `--mock`: no key, no network, $0.00. Deliberately dumber, and it says so.
+
+## Live runs (29 Nov 2026, vs real PR #1)
+- Completed `20261129-014100-00o0x` (Groq, exit 0): report + trace in
+  `traces/`; summary comment on PR #1 (issuecomment-7248993812); draft
+  fix branch `gatekeeper/fix-1-00o0x` (fd43ddb).
+- Killed `20261129-014124-1pbwh` (`POST /kill` mid-sandbox, exit 3):
+  `KILLED` trace in `traces/`; note in `traces/…-NOTE.md`. Demo video
+  (`demo/video/gatekeeper-demo.mp4`) is built from this run's real
+  timestamped transcript.
+- Both live runs used `--dry-run` (no `GITHUB_TOKEN` in the demo
+  environment); the summary comment and fix branch were posted by the
+  operator via the GitHub connector, with the agent's exact output.
 
 ## Known limitations (honest, per the rules)
 - Test runner supports `npm test` / `pytest` only in v1; projects with

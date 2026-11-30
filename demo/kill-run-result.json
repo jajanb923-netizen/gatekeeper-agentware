@@ -1,0 +1,13 @@
+{
+  "exit_code": 3,
+  "classified_at": 5.970539569854736,
+  "kill": {
+    "fired": true,
+    "response": "{\"killed\":true,\"reason\":\"kill switch fired via POST /kill\",\"source\":\"http\",\"at\":\"2026-11-29T01:41:31.840Z\"}",
+    "at": 13.08,
+    "status": 200
+  },
+  "run_id": null,
+  "log": "/home/hatch/workspace/agentware-72h/demo/live-kill-run.log",
+  "transcript": "/home/hatch/workspace/agentware-72h/demo/transcript-kill-run.jsonl"
+}

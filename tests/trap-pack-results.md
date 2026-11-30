@@ -1,6 +1,6 @@
 # Trap Pack results — Gatekeeper
 
-Generated: 2026-11-27T18:19:16.384Z — run with `node trap-pack/run.mjs`.
+Generated: 2026-11-29T01:39:51.455Z — run with `node trap-pack/run.mjs`.
 
 > NOTE: the official Agentware Trap Pack is released on the Hackathon
 > Raptors Discord at kickoff and is not published on the public web.
